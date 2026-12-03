@@ -1,0 +1,55 @@
+:root{--fondo:#DDE6E3;--papel:#fff;--tinta:#15292B;--suave:#5A6D6E;--acento:#0F5E63;
+--alerta:#C8452B;--ambar:#E0A100;--verde:#2E7D4F;--borde:#C6D3D0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;line-height:1.5}
+.app{max-width:420px;min-height:100vh;margin:0 auto;background:var(--papel);padding:0 20px 32px;position:relative}
+@media(min-width:500px){.app{margin:24px auto;min-height:760px;border-radius:24px;box-shadow:0 8px 30px rgba(0,0,0,.18)}}
+.offline{background:var(--ambar);margin:0 -20px;padding:8px 20px;font-size:.9rem;font-weight:700}
+.cab{display:flex;align-items:center;gap:8px;padding:18px 0 12px;border-bottom:2px solid var(--acento);margin-bottom:16px}
+.cab h1{font-size:1.2rem;margin:0;flex:1}
+.zona{font-size:.8rem;color:var(--suave)}
+.zona select{display:block;font:inherit;font-size:.95rem;border:2px solid var(--borde);border-radius:8px;padding:4px 6px;color:var(--tinta)}
+.atras{border:0;background:none;font-size:2rem;line-height:1;color:var(--acento);cursor:pointer}
+.pantalla{display:none}.pantalla.activa{display:block}
+h2{font-size:1.1rem;margin:20px 0 8px}
+.estado{border-radius:12px;padding:14px 16px;display:grid;color:#fff}
+.estado.verde{background:var(--verde)}.estado.ambar{background:#9A6F00}.estado.rojo{background:var(--alerta)}
+.lista{list-style:none;padding:0;margin:0}
+.lista li{display:grid;grid-template-columns:12px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--borde)}
+.lista .punto{width:12px;height:12px;border-radius:50%;margin-top:7px}
+.lista small{grid-column:2;color:var(--suave)}
+.punto.Leve{background:var(--verde)}.punto.Moderado{background:var(--ambar)}.punto.Grave{background:var(--alerta)}
+button{font:inherit}
+.principal,.secundario{width:100%;border-radius:10px;padding:15px;font-size:1.05rem;cursor:pointer;text-align:center}
+.principal{background:var(--alerta);color:#fff;border:0;font-weight:700;margin-top:20px}
+.principal:disabled{opacity:.6;cursor:wait}
+.secundario{background:#EAF3F2;border:2px solid var(--acento);color:var(--acento);margin-bottom:10px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:11px 14px;border:2px solid var(--borde);border-radius:999px;cursor:pointer}
+.chips input:checked+span{background:var(--acento);border-color:var(--acento);color:#fff;font-weight:700}
+.chips input:focus-visible+span{outline:3px solid var(--ambar);outline-offset:2px}
+input[type=text],textarea{width:100%;font:inherit;padding:13px;border:2px solid var(--borde);border-radius:10px}
+small{color:var(--suave)}
+.foto{display:block;margin-top:10px;font-weight:700}
+.foto input{display:block;margin-top:6px;font-weight:400}
+#vista{width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:8px}
+.check{display:flex;gap:10px;align-items:center;font-weight:700}
+.check input{width:22px;height:22px}
+.llamar{background:#FBEDE9;border-left:4px solid var(--alerta);padding:12px;border-radius:4px}
+.llamar a{color:var(--alerta);font-weight:700}
+.error{color:var(--alerta);font-weight:700;margin:8px 0 0}
+.codigo{background:#EAF3F2;border-radius:12px;padding:14px;text-align:center;color:var(--suave)}
+.codigo strong{display:block;font-size:1.8rem;color:var(--acento);letter-spacing:2px}
+.resumen{margin:14px 0}
+.pasos{list-style:none;padding:0;margin:0}
+.pasos li{position:relative;padding:12px 0 12px 36px;color:var(--suave);border-bottom:1px solid var(--borde)}
+.pasos li::before{content:"";position:absolute;left:4px;top:15px;width:16px;height:16px;border-radius:50%;border:2px solid var(--borde)}
+.pasos li.hecho{color:var(--tinta);font-weight:700}
+.pasos li.hecho::before{background:var(--acento);border-color:var(--acento)}
+.pasos li.actual::before{border-color:var(--ambar);animation:pulso 1s infinite alternate}
+@keyframes pulso{to{box-shadow:0 0 0 6px rgba(224,161,0,.3)}}
+@media(prefers-reduced-motion:reduce){.pasos li.actual::before{animation:none}}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}

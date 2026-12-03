@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alerta Vecinal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <div id="offline" class="offline" hidden>Sin conexión: tu reporte se enviará cuando vuelva internet.</div>
+
+  <!-- PANTALLA 1: Inicio -->
+  <section id="p1" class="pantalla activa" aria-labelledby="t1">
+    <header class="cab">
+      <h1 id="t1">Alerta Vecinal</h1>
+      <label class="zona">Zona
+        <select id="zona">
+          <option>Zona Sur</option><option>Centro</option><option>Sopocachi</option>
+          <option>Villa Fátima</option><option>El Alto</option>
+        </select>
+      </label>
+    </header>
+    <div id="estado" class="estado verde" role="status">
+      <strong id="estadoTitulo">Sin riesgos activos</strong>
+      <span id="estadoTexto">No hay alertas verificadas en tu zona.</span>
+    </div>
+    <h2>Alertas recientes</h2>
+    <ul id="lista" class="lista"></ul>
+    <button id="irReportar" class="principal">Reportar un riesgo</button>
+  </section>
+
+  <!-- PANTALLA 2: Reportar -->
+  <section id="p2" class="pantalla" aria-labelledby="t2">
+    <header class="cab">
+      <button class="atras" data-ir="1" aria-label="Volver al inicio">‹</button>
+      <h1 id="t2">Reportar un riesgo</h1>
+    </header>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>1. ¿Qué está pasando?</legend>
+        <div class="chips">
+          <label><input type="radio" name="tipo" value="Deslizamiento"><span>Deslizamiento</span></label>
+          <label><input type="radio" name="tipo" value="Inundación"><span>Inundación</span></label>
+          <label><input type="radio" name="tipo" value="Incendio"><span>Incendio</span></label>
+          <label><input type="radio" name="tipo" value="Otro riesgo"><span>No estoy seguro</span></label>
+        </div>
+        <p class="error" id="eTipo" hidden>Elige un tipo de riesgo.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. ¿Qué tan grave es?</legend>
+        <div class="chips">
+          <label><input type="radio" name="grave" value="Leve"><span>Leve</span></label>
+          <label><input type="radio" name="grave" value="Moderado" checked><span>Moderado</span></label>
+          <label><input type="radio" name="grave" value="Grave"><span>Grave</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. ¿Dónde ocurre?</legend>
+        <button type="button" id="gps" class="secundario">Usar mi ubicación actual</button>
+        <input id="lugar" type="text" placeholder="O escribe calle o barrio" autocomplete="street-address">
+        <p class="error" id="eLugar" hidden>Indica dónde ocurre el riesgo.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Detalles (opcional)</legend>
+        <textarea id="desc" maxlength="200" rows="3" placeholder="Ej. Se cayó tierra sobre la calle"></textarea>
+        <small id="cuenta">0 / 200</small>
+        <label class="foto">Agregar foto
+          <input id="foto" type="file" accept="image/*" capture="environment">
+        </label>
+        <img id="vista" alt="Vista previa de la foto" hidden>
+      </fieldset>
+
+      <label class="check"><input id="peligro" type="checkbox"> Hay personas en peligro ahora</label>
+      <p id="llamar" class="llamar" hidden>Llama ya al <a href="tel:119">119 Bomberos</a> o al <a href="tel:110">110 Policía</a>. Luego envía tu alerta.</p>
+
+      <button id="enviar" class="principal" type="submit">Enviar alerta</button>
+    </form>
+  </section>
+
+  <!-- PANTALLA 3: Seguimiento -->
+  <section id="p3" class="pantalla" aria-labelledby="t3">
+    <header class="cab"><h1 id="t3">Alerta enviada</h1></header>
+    <div class="codigo">Código de seguimiento<strong id="codigo">AV-0000</strong></div>
+    <p id="resumen" class="resumen"></p>
+    <ol id="pasos" class="pasos">
+      <li>Recibida por la comunidad</li>
+      <li>Verificada por un responsable</li>
+      <li>Vecinos cercanos avisados</li>
+    </ol>
+    <button id="inicio" class="principal">Volver al inicio</button>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
