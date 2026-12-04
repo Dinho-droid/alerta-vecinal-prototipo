@@ -53,3 +53,32 @@ small{color:var(--suave)}
 @keyframes pulso{to{box-shadow:0 0 0 6px rgba(224,161,0,.3)}}
 @media(prefers-reduced-motion:reduce){.pasos li.actual::before{animation:none}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+
+.cab.ciudad{display:block;position:relative;overflow:hidden;margin:0 -20px 14px;padding:18px 20px 40px;background:linear-gradient(#0B4A4E,#1B7F86);color:#fff;border-bottom:3px solid var(--verde)}
+.cab.ciudad h1{position:relative;z-index:1;margin-bottom:8px}
+.skyline{position:absolute;left:0;right:0;bottom:-8px;font-size:2.2rem;white-space:nowrap;opacity:.4;letter-spacing:2px}
+.cab.ciudad .zona{position:relative;z-index:1;color:#fff;font-size:.9rem}
+.clima{position:relative;overflow:hidden;height:140px;border-radius:12px;color:#fff;margin-bottom:12px;border-bottom:1px solid var(--borde)}
+.clima.sol{background:linear-gradient(#3C9FE0,#A5D8F5)}
+.clima.lluvia{background:linear-gradient(#3B5668,#7490A0)}
+.clima.tormenta{background:linear-gradient(#232840,#4A5070)}
+.clima.viento{background:linear-gradient(#5E92A8,#BDD5DD)}
+.clima.nieve{background:linear-gradient(#718AA2,#D3DEE8)}
+.datos{position:relative;z-index:2;padding:14px 16px;display:grid;gap:0;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.icono{font-size:2rem;line-height:1.1}
+.datos strong{font-size:2rem;line-height:1.1}
+.fx{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fx span{position:absolute;display:block}
+.gota{top:-20px;width:2px;height:16px;background:rgba(255,255,255,.75);animation:caer .8s linear infinite}
+.copo{top:-10px;width:7px;height:7px;border-radius:50%;background:#fff;animation:caer 4s linear infinite}
+@keyframes caer{to{transform:translateY(180px)}}
+.raya{left:-90px;height:2px;width:70px;border-radius:2px;background:rgba(255,255,255,.8);animation:soplar 1.6s linear infinite}
+@keyframes soplar{to{transform:translateX(560px)}}
+.disco{right:24px;top:16px;width:60px;height:60px;border-radius:50%;background:#FFD54A;box-shadow:0 0 40px 16px rgba(255,213,74,.6);animation:latir 3s ease-in-out infinite alternate}
+@keyframes latir{to{transform:scale(1.12)}}
+.rayo{inset:0;background:#fff;opacity:0;animation:destello 5s infinite}
+@keyframes destello{0%,90%,100%{opacity:0}92%{opacity:.8}94%{opacity:.1}96%{opacity:.6}}
+.reco{list-style:none;padding:0;margin:0}
+.reco li{padding:11px 12px 11px 14px;margin-bottom:8px;background:#F2F7F6;border-left:4px solid var(--acento);border-radius:6px}
+.sim{display:block;margin:6px 0 4px}
+@media(prefers-reduced-motion:reduce){.fx span{animation:none!important}}

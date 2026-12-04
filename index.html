@@ -12,19 +12,32 @@
 
   <!-- PANTALLA 1: Inicio -->
   <section id="p1" class="pantalla activa" aria-labelledby="t1">
-    <header class="cab">
+    <header class="cab ciudad">
+      <div class="skyline" aria-hidden="true">🏙️🏢🏬🏗️🏘️🏙️🏢🏬🏗️🏘️🏙️🏢</div>
       <h1 id="t1">Alerta Vecinal</h1>
-      <label class="zona">Zona
+      <label class="zona">📍 Zona
         <select id="zona">
           <option>Zona Sur</option><option>Centro</option><option>Sopocachi</option>
           <option>Villa Fátima</option><option>El Alto</option>
         </select>
       </label>
     </header>
+    <div id="clima" class="clima sol" role="img" aria-label="Clima de la zona">
+      <div id="fx" class="fx" aria-hidden="true"></div>
+      <div class="datos">
+        <span id="cIcono" class="icono">☀️</span>
+        <strong id="cTemp">18°C</strong>
+        <span id="cDesc">Despejado</span>
+        <small id="cExtra"></small>
+      </div>
+    </div>
     <div id="estado" class="estado verde" role="status">
       <strong id="estadoTitulo">Sin riesgos activos</strong>
       <span id="estadoTexto">No hay alertas verificadas en tu zona.</span>
     </div>
+    <h2>Recomendaciones según el clima</h2>
+    <ul id="reco" class="reco"></ul>
+    <small class="sim">Datos de clima simulados para el prototipo.</small>
     <h2>Alertas recientes</h2>
     <ul id="lista" class="lista"></ul>
     <button id="irReportar" class="principal">Reportar un riesgo</button>

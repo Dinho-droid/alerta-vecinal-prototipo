@@ -7,6 +7,37 @@ const semilla = [
 let alertas = JSON.parse(localStorage.getItem(KEY) || "null") || semilla;
 let temporizador;
 
+const CLIMA = {
+  "Zona Sur": { tipo: "lluvia", icono: "🌧️", temp: 11, desc: "Lluvia moderada", extra: "Humedad 88% · Viento 12 km/h · 8 mm/h",
+    reco: ["Lleva paraguas e impermeable y evita zonas bajas y cauces de ríos.", "Revisa que desagües y canaletas de tu calle estén despejados para evitar acumulación de agua.", "Suelo saturado: aléjate de laderas y taludes con grietas (riesgo de deslizamiento)."] },
+  "Centro": { tipo: "sol", icono: "☀️", temp: 17, desc: "Despejado", extra: "Humedad 32% · Índice UV 11 (extremo)",
+    reco: ["Radiación UV muy alta por la altura: usa protector solar FPS 30+ y sombrero.", "Hidrátate con frecuencia; sobre los 3.600 m la deshidratación es más rápida.", "Evita quemas y fuego en áreas con pasto seco."] },
+  "Sopocachi": { tipo: "viento", icono: "💨", temp: 13, desc: "Rachas de viento", extra: "Humedad 40% · Rachas hasta 55 km/h",
+    reco: ["Asegura techos de calamina, toldos y objetos sueltos en balcones.", "Evita caminar bajo árboles, cables o carteles publicitarios.", "No hagas fogatas: el viento aumenta el riesgo de propagación de incendios."] },
+  "Villa Fátima": { tipo: "tormenta", icono: "⛈️", temp: 9, desc: "Tormenta eléctrica", extra: "Humedad 92% · Descargas eléctricas · 15 mm/h",
+    reco: ["Evita árboles, postes y estructuras metálicas; busca refugio en un lugar cerrado.", "Desconecta aparatos eléctricos sensibles para prevenir daños por sobretensión.", "No cruces quebradas ni calles inundadas: la corriente puede arrastrar personas y vehículos."] },
+  "El Alto": { tipo: "nieve", icono: "❄️", temp: -2, desc: "Nevada y helada", extra: "Humedad 70% · Viento 18 km/h · Sensación -7 °C",
+    reco: ["Temperatura bajo 0 °C: abrígate por capas y protege manos, orejas y cara.", "Riesgo de hielo en calzadas: conduce despacio y evita rutas de altura.", "La nieve acumulada aumenta la carga en techos; cuida a niños y adultos mayores."] }
+};
+
+function pintarClima() {
+  const c = CLIMA[$("zona").value];
+  $("clima").className = "clima " + c.tipo;
+  $("clima").setAttribute("aria-label", "Clima en " + $("zona").value + ": " + c.desc);
+  $("cIcono").textContent = c.icono; $("cTemp").textContent = c.temp + "°C";
+  $("cDesc").textContent = c.desc; $("cExtra").textContent = c.extra;
+  const fx = $("fx"); fx.innerHTML = "";
+  const n = (cls, cant, estilo) => { for (let i = 0; i < cant; i++) { const s = document.createElement("span"); s.className = cls; s.style.cssText = estilo(i); fx.append(s); } };
+  const al = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+  if (c.tipo === "lluvia" || c.tipo === "tormenta") n("gota", c.tipo === "tormenta" ? 45 : 30, () => "left:" + al(0, 100) + "%;animation-delay:-" + al(0, 1) + "s;animation-duration:" + al(.5, .9) + "s");
+  if (c.tipo === "tormenta") n("rayo", 1, () => "");
+  if (c.tipo === "nieve") n("copo", 28, () => "left:" + al(0, 100) + "%;animation-delay:-" + al(0, 4) + "s;animation-duration:" + al(3, 6) + "s");
+  if (c.tipo === "viento") n("raya", 9, () => "top:" + al(8, 130) + "px;animation-delay:-" + al(0, 1.6) + "s;animation-duration:" + al(1, 2) + "s");
+  if (c.tipo === "sol") n("disco", 1, () => "");
+  $("reco").innerHTML = "";
+  c.reco.forEach(t => { const li = document.createElement("li"); li.textContent = t; $("reco").append(li); });
+}
+
 function guardar() { localStorage.setItem(KEY, JSON.stringify(alertas)); }
 function ir(n) {
   ["p1", "p2", "p3"].forEach((p, i) => $(p).classList.toggle("activa", i === n - 1));
@@ -14,6 +45,7 @@ function ir(n) {
 }
 
 function pintarInicio() {
+  pintarClima();
   const zona = $("zona").value;
   const deZona = alertas.filter(a => a.zona === zona);
   const graves = deZona.filter(a => a.grave === "Grave").length;
